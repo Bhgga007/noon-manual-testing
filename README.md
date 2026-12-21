@@ -4,6 +4,12 @@ Manual QA work by Mustafa Bahget, software tester working in manual, API and per
 
 Everything in this repository was tested from a browser as a normal user on a public application. No load or stress testing, no scanning, no injection attempts, and no test data belonging to anyone else.
 
+## Scope
+
+noon Egypt, web (https://www.noon.com/egypt-ar/): search, filters, product detail page and cart, tested in a guest session on the Arabic site.
+
+Out of scope for this pass: sign in, checkout and payment, order tracking, and the mobile apps.
+
 ## Repository layout
 
 | Folder | What it holds |
@@ -18,7 +24,15 @@ Each folder has a short README that explains its file naming and the fields used
 
 | ID | Application | Area | Type | Severity | Status | Report |
 | --- | --- | --- | --- | --- | --- | --- |
-| _Reports are added to this table as they are written._ | | | | | | |
+| BUG-01 | noon Egypt | Search - Sorting | Bug | Medium | Open | [noon-egypt-bugs.md#BUG-01](bug-reports/noon-egypt-bugs.md#bug-01) |
+| BUG-02 | noon Egypt | Search - Empty and invalid queries | Bug | High | Open | [noon-egypt-bugs.md#BUG-02](bug-reports/noon-egypt-bugs.md#bug-02) |
+| BUG-03 | noon Egypt | Product detail page and cart - Discount display | Bug | Medium | Open | [noon-egypt-bugs.md#BUG-03](bug-reports/noon-egypt-bugs.md#bug-03) |
+| BUG-04 | noon Egypt | Search - Price range filter | Bug | Low | Open | [noon-egypt-bugs.md#BUG-04](bug-reports/noon-egypt-bugs.md#bug-04) |
+| BUG-05 | noon Egypt | Search - Facet filters | Bug | Medium | Open | [noon-egypt-bugs.md#BUG-05](bug-reports/noon-egypt-bugs.md#bug-05) |
+
+The full report set, with steps to reproduce and expected and actual results, is in [noon-egypt-bugs.md](bug-reports/noon-egypt-bugs.md) and in the [Excel workbook](bug-reports/noon-egypt-bug-reports.xlsx).
+
+Test cases for the same application: [noon-egypt-manual-test-cases.md](test-cases/noon-egypt-manual-test-cases.md) and the [Excel workbook](test-cases/noon-egypt-manual-test-cases.xlsx). All 68 cases are written and still to be executed, so every status reads Not Run.
 
 ## How to read a report
 
