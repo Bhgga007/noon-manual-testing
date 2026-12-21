@@ -32,6 +32,8 @@ Each folder has a short README that explains its file naming and the fields used
 
 The full report set, with steps to reproduce and expected and actual results, is in [noon-egypt-bugs.md](bug-reports/noon-egypt-bugs.md) and in the [Excel workbook](bug-reports/noon-egypt-bug-reports.xlsx).
 
+Test plan for the pass: [noon-egypt-test-plan.md](test-plan/noon-egypt-test-plan.md), with the scope, approach, environments, entry and exit criteria, and the risks that come with testing a live site.
+
 Test cases for the same application: [noon-egypt-manual-test-cases.md](test-cases/noon-egypt-manual-test-cases.md) and the [Excel workbook](test-cases/noon-egypt-manual-test-cases.xlsx). All 68 cases are written and still to be executed, so every status reads Not Run.
 
 ## How to read a report
