@@ -15,7 +15,7 @@ Eleven defects found while testing search, the filter panel, the product detail 
 | ID | Title | Status | Priority | Severity |
 | --- | --- | --- | --- | --- |
 | [BUG-01](#bug-01) | Price sort from low to high puts a 13,000 EGP laptop above 11,999 EGP products in the first card | Open | High | Medium |
-| [BUG-02](#bug-02) | Search returns unrelated products and claims more than 100,000 results for a query with no matches | Open | High | High |
+| [BUG-02](#bug-02) | Search returns unrelated products and claims more than a thousand results for a query with no matches | Open | High | High |
 | [BUG-03](#bug-03) | Discount percentage differs between the product page (6%) and the cart (7%) for the same offer | Open | High | Medium |
 | [BUG-04](#bug-04) | Price filter apply button reads "عرض التنائج" instead of "عرض النتائج" | Open | Medium | Low |
 | [BUG-05](#bug-05) | OS version filter lists "ويندوز 10 هوم" twice and shows two checkboxes without a label | Open | Medium | Medium |
@@ -41,7 +41,8 @@ Severity is the impact on the shopper when the defect is hit. Priority is how so
 | **Severity** | Medium |
 | **Area** | Search - Sorting |
 | **Environment** | Desktop Chrome on Windows 11, guest session (no account), Egypt, currency EGP, Arabic site (https://www.noon.com/egypt-ar/) |
-| **Reproducibility** | Consistent, seen on every attempt |
+| **Reproducibility** | Consistent on the first pass; did not reproduce on a re-run the same day |
+| **Reproducibility note** | First observed on 21 December 2026. Did not reproduce on a re-run the same day: the ascending grid returned 11,999, 12,600, 13,000, 13,200, in the expected order. Recorded as intermittent, and the steps below are unchanged. |
 
 **Description:**
 
@@ -72,7 +73,7 @@ With the price ascending sort applied, every card is priced lower than or equal 
 ---
 
 ## BUG-02
-### Search returns unrelated products and claims more than 100,000 results for a query with no matches
+### Search returns unrelated products and claims more than a thousand results for a query with no matches
 
 | Field | Value |
 | --- | --- |
@@ -90,7 +91,7 @@ Given a shopper is on the search page of the Arabic site
 
 When the shopper searches a string that matches no product, such as "ززززقققق"
 
-Then the page reports more than 100,000 results and lists a full grid of unrelated products, and no empty state or no-results message is shown
+Then the page reports اكثر من ألف, more than a thousand, results and lists a full grid of unrelated products, and no empty state or no-results message is shown
 
 **Steps:**
 
@@ -104,7 +105,7 @@ Then the page reports more than 100,000 results and lists a full grid of unrelat
 
 A query with no matches shows an empty state with a clear message and suggestions, the count reflects zero matches, and no unrelated products are listed.
 
-**Notes:** Possible cause to verify: when the exact query finds nothing the search falls back to a broad match instead of returning zero. A relevance threshold before the fallback, or an empty state when the fallback has no related products, would fix it.
+**Notes:** Possible cause to verify: when the exact query finds nothing the search falls back to a broad match instead of returning zero. A relevance threshold before the fallback, or an empty state when the fallback has no related products, would fix it. The result count read "more than 100,000" on an earlier observation the same day and اكثر من ألف, more than a thousand, when this evidence was captured; the defect itself is unchanged.
 
 ### Attachments
 
@@ -221,7 +222,8 @@ The price range filter on a laptop search, 21 December 2026: the apply button re
 | **Severity** | Medium |
 | **Area** | Search - Facet filters |
 | **Environment** | Desktop Chrome on Windows 11, guest session (no account), Egypt, currency EGP, Arabic site (https://www.noon.com/egypt-ar/) |
-| **Reproducibility** | Consistent, seen on every attempt |
+| **Reproducibility** | Consistent on the first pass; did not reproduce on a re-run the same day |
+| **Reproducibility note** | First observed on 21 December 2026. Did not reproduce on a re-run the same day: the OS filter listed six labelled options (ويندوز, دوس, نظام التشغيل ماك, أوبونتو, لينكس, لا يوجد) with no duplicate and no unlabelled checkbox. Recorded as intermittent, and the steps below are unchanged. |
 
 **Description:**
 
