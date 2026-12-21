@@ -31,7 +31,6 @@ Severity is the impact on the shopper when the defect is hit. Priority is how so
 ---
 
 ## BUG-01
-
 ### Price sort from low to high puts a 13,000 EGP laptop above 11,999 EGP products in the first card
 
 | Field | Value |
@@ -66,10 +65,13 @@ With the price ascending sort applied, every card is priced lower than or equal 
 
 **Notes:** Possible cause to verify: the first position looks like a pinned or promoted slot that ignores the chosen sort. Either keep pinned slots out of the sorted grid or label the slot as sponsored, so the order is not read as a price order.
 
+### Attachments
+
+*No screenshot could be captured.* On 21 December 2026 the live site returned a correctly ascending grid for the same search (11,999 then 12,600, 13,000, 13,200), so the defect did not reproduce and there was nothing to photograph.
+
 ---
 
 ## BUG-02
-
 ### Search returns unrelated products and claims more than 100,000 results for a query with no matches
 
 | Field | Value |
@@ -104,10 +106,15 @@ A query with no matches shows an empty state with a clear message and suggestion
 
 **Notes:** Possible cause to verify: when the exact query finds nothing the search falls back to a broad match instead of returning zero. A relevance threshold before the fallback, or an empty state when the fallback has no related products, would fix it.
 
+### Attachments
+
+![Search results page for a query with no matches: more than a thousand results and a grid of unrelated party balloons](evidence/bug-02-nonsense-query-results.png)
+
+`https://www.noon.com/egypt-ar/search/?q=ززززقققق` on 21 December 2026: the count line and the grid of unrelated products in one view.
+
 ---
 
 ## BUG-03
-
 ### Discount percentage differs between the product page (6%) and the cart (7%) for the same offer
 
 | Field | Value |
@@ -143,10 +150,21 @@ The badge on the product page, the discount in the cart and the arithmetic all a
 
 **Notes:** Possible cause to verify: one screen truncates the percentage and the other rounds it. Pick one rule, and derive the percentage from the same two prices on both screens.
 
+### Attachments
+
+![Product page showing 55222.00 with 59000.00 struck through and a 6% discount badge](evidence/bug-03-product-page-discount.png)
+
+![Close-up of the product page price block with the 6% badge](evidence/bug-03-product-page-discount-closeup.png)
+
+![Cart line for the same product showing a 7% discount](evidence/bug-03-cart-discount.png)
+
+![Close-up of the cart line showing 7% for the same offer](evidence/bug-03-cart-discount-closeup.png)
+
+`https://www.noon.com/egypt-ar/cart/` on 21 December 2026: the product page shows 6% and the cart shows 7% for the same offer.
+
 ---
 
 ## BUG-04
-
 ### Price filter apply button reads "عرض التنائج" instead of "عرض النتائج"
 
 | Field | Value |
@@ -182,10 +200,17 @@ The apply button reads "عرض النتائج".
 
 **Notes:** Worth checking the same label in the other filter panels and in the English version, and searching the translation file for the misspelling so the fix covers every place it is used.
 
+### Attachments
+
+![Price range filter in the sidebar with the apply button under the two price fields](evidence/bug-04-price-filter-apply-button.png)
+
+![Close-up of the apply button reading عرض التنائج](evidence/bug-04-apply-button-closeup.png)
+
+The price range filter on a laptop search, 21 December 2026: the apply button reads عرض التنائج.
+
 ---
 
 ## BUG-05
-
 ### OS version filter lists "ويندوز 10 هوم" twice and shows two checkboxes without a label
 
 | Field | Value |
@@ -221,10 +246,13 @@ Each option appears once in the facet, and every checkbox has a readable label.
 
 **Notes:** Two defects in one area, filed together: the duplicate looks like two source records for the same value, and the blank options look like a value whose label failed to render. Checking whether the duplicate and the blank options filter to the same products would confirm they are one value.
 
+### Attachments
+
+*No screenshot could be captured.* On 21 December 2026 the OS filter listed six labelled options (ويندوز, دوس, نظام التشغيل ماك, أوبونتو, لينكس, لا يوجد) with no duplicate and no unlabelled checkbox, so the defect did not reproduce.
+
 ---
 
 ## BUG-06
-
 ### Cart quantity stops at 3 while the line still says 4 units are left in stock
 
 | Field | Value |
@@ -259,10 +287,15 @@ The quantity goes up to the stock figure the line reports, or the line states th
 
 **Notes:** Possible cause to verify: a per-order cap of 3 applied without a message, or a stock figure read before one unit is reserved. Either way the two numbers on the same line contradict each other.
 
+### Attachments
+
+![Cart line at quantity 3 with the plus control disabled while the same line reads 4 units left in stock](evidence/bug-06-cart-quantity-limit.png)
+
+`https://www.noon.com/egypt-ar/cart/` on 21 December 2026: quantity 3, plus disabled, and باقي 4 وحدات في المخزون on the same line.
+
 ---
 
 ## BUG-07
-
 ### Prices lose the thousands separator on the product page and in the cart while the cards and the cart total keep it
 
 | Field | Value |
@@ -296,10 +329,17 @@ Every amount on every screen uses the same thousands separator and the same numb
 
 **Notes:** Possible cause to verify: a formatter without digit grouping is used for the product page price fields and for the subtotal, while the results cards and the cart total use the grouped one.
 
+### Attachments
+
+![Product page price block reading 55222.00 with 59000.00 struck through](evidence/bug-07-product-page-price-closeup.png)
+
+![Cart order summary showing a subtotal of 177000.00 next to a total of 165,666.00](evidence/bug-07-cart-subtotal-closeup.png)
+
+The product page and the cart order summary on 21 December 2026: no thousands separator in the price fields and the subtotal, grouped digits in the cart total.
+
 ---
 
 ## BUG-08
-
 ### Cart page has no page title on the Arabic or the English site, so the browser tab shows the URL
 
 | Field | Value |
@@ -332,10 +372,13 @@ The cart page has a title such as "عربة التسوق | نون" in Arabic and
 
 **Notes:** Possible cause to verify: the cart route never sets a document title while the other routes do; a saved link and a shared tab both lose their name.
 
+### Attachments
+
+*No screenshot could be captured.* The defect is the empty browser tab title, which a page screenshot does not include. Verified on 21 December 2026 that document.title is empty on both `https://www.noon.com/egypt-ar/cart/` and `https://www.noon.com/egypt-en/cart/`.
+
 ---
 
 ## BUG-09
-
 ### Payment-offer line on the product page mixes Arabic-Indic and Western digits on a page that otherwise uses Western digits
 
 | Field | Value |
@@ -369,10 +412,15 @@ One numeral style across the Arabic site, and the line spelled "حتى" with its
 
 **Notes:** Possible cause to verify: this line is authored promo content rather than a formatted template, so it keeps whatever digits it was typed with. The same line also spells حتى as حتي. Worth checking the other promo blocks for the same mix.
 
+### Attachments
+
+![Payment offer line on the product page reading خصم ٥٠٪ with Arabic-Indic digits next to Western digits](evidence/bug-09-payment-offer-closeup.png)
+
+Product page payment offer line on 21 December 2026: ٥٠٪ and ٢٤ in Arabic-Indic digits on a page whose prices use Western digits.
+
 ---
 
 ## BUG-10
-
 ### Cart order summary counts units and labels them as products
 
 | Field | Value |
@@ -405,10 +453,15 @@ The summary counts the line items ("منتج واحد") or labels the number as 
 
 **Notes:** Possible cause to verify: the summary sums quantities and reuses the products label; check whether the same string is used for one unit and for one line item.
 
+### Attachments
+
+![Cart order summary header reading 3 منتجات for one product at quantity 3](evidence/bug-10-cart-summary-closeup.png)
+
+`https://www.noon.com/egypt-ar/cart/` on 21 December 2026: one product at quantity 3 is summarised as 3 منتجات.
+
 ---
 
 ## BUG-11
-
 ### Out-of-stock edition option on the product page gives no indication and links to the home page
 
 | Field | Value |
@@ -442,5 +495,13 @@ Then nothing happens, no message and no out-of-stock label appears, and the opti
 An unavailable edition is labelled as out of stock, or hidden, and its link never points at the home page.
 
 **Notes:** Possible cause to verify: the edition is out of stock and the template falls back to the site root when the variant has no product URL, while the disabled style is applied without a visible label.
+
+### Attachments
+
+![Product page edition row with نسخة الشرق الأوسط selected and نسخة عالمية greyed out](evidence/bug-11-edition-option.png)
+
+![Close-up of the edition row](evidence/bug-11-edition-option-closeup.png)
+
+The edition row on the MacBook Air page, 21 December 2026: نسخة عالمية carries no label and its link target is `https://www.noon.com/egypt-ar/`.
 
 ---
