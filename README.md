@@ -29,12 +29,16 @@ Each folder has a short README that explains its file naming and the fields used
 | BUG-03 | noon Egypt | Product detail page and cart - Discount display | Bug | Medium | Open | [noon-egypt-bugs.md#BUG-03](bug-reports/noon-egypt-bugs.md#bug-03) |
 | BUG-04 | noon Egypt | Search - Price range filter | Bug | Low | Open | [noon-egypt-bugs.md#BUG-04](bug-reports/noon-egypt-bugs.md#bug-04) |
 | BUG-05 | noon Egypt | Search - Facet filters | Bug | Medium | Open | [noon-egypt-bugs.md#BUG-05](bug-reports/noon-egypt-bugs.md#bug-05) |
+| BUG-06 | noon Egypt | Cart - Quantity changes | Bug | Medium | Open | [noon-egypt-bugs.md#BUG-06](bug-reports/noon-egypt-bugs.md#bug-06) |
+| BUG-07 | noon Egypt | Cross-page consistency - Price formatting | Bug | Low | Open | [noon-egypt-bugs.md#BUG-07](bug-reports/noon-egypt-bugs.md#bug-07) |
+| BUG-08 | noon Egypt | Localization and display - Page title | Bug | Low | Open | [noon-egypt-bugs.md#BUG-08](bug-reports/noon-egypt-bugs.md#bug-08) |
+| BUG-09 | noon Egypt | Product detail page - Number formatting | Bug | Low | Open | [noon-egypt-bugs.md#BUG-09](bug-reports/noon-egypt-bugs.md#bug-09) |
+| BUG-10 | noon Egypt | Cart - Pricing and totals | Bug | Low | Open | [noon-egypt-bugs.md#BUG-10](bug-reports/noon-egypt-bugs.md#bug-10) |
+| BUG-11 | noon Egypt | Product detail page - Variant selection | Bug | Low | Open | [noon-egypt-bugs.md#BUG-11](bug-reports/noon-egypt-bugs.md#bug-11) |
 
 The full report set, with steps to reproduce and expected and actual results, is in [noon-egypt-bugs.md](bug-reports/noon-egypt-bugs.md) and in the [Excel workbook](bug-reports/noon-egypt-bug-reports.xlsx).
 
-Test plan for the pass: [noon-egypt-test-plan.md](test-plan/noon-egypt-test-plan.md), with the scope, approach, environments, entry and exit criteria, and the risks that come with testing a live site.
-
-Test cases for the same application: [noon-egypt-manual-test-cases.md](test-cases/noon-egypt-manual-test-cases.md) and the [Excel workbook](test-cases/noon-egypt-manual-test-cases.xlsx). All 68 cases are written and still to be executed, so every status reads Not Run.
+Test cases for the same application: [noon-egypt-manual-test-cases.md](test-cases/noon-egypt-manual-test-cases.md) and the [Excel workbook](test-cases/noon-egypt-manual-test-cases.xlsx). All 74 cases are written and still to be executed, so every status reads Not Run.
 
 ## How to read a report
 
